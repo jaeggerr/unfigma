@@ -1,0 +1,10 @@
+{
+  "name": "Social App",
+  "components": "components.css",
+  "designSystem": "designsystem.json",
+  "screens": [
+    { "name": "Login", "file": "screens/login.html" },
+    { "name": "Home Feed", "file": "screens/home.html" },
+    { "name": "Profile", "file": "screens/profile.html" }
+  ]
+}

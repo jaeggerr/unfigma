@@ -1,0 +1,183 @@
+{
+  "version": "1.0",
+  "name": "Social App Design System",
+  "description": "A mobile-first design system for a social/content app. Uses a light, airy palette with strong accent colors for interactive elements.",
+
+  "colors": [
+    {
+      "category": "Brand",
+      "tokens": [
+        { "name": "Primary", "cssVar": "--color-primary", "value": "#4fc3f7", "description": "Main brand color for CTAs, links, and interactive elements" },
+        { "name": "Primary Dark", "cssVar": "--color-primary-dark", "value": "#0395d6", "description": "Darker shade for hover states and high-contrast text on light primary backgrounds" },
+        { "name": "Primary Light", "cssVar": "--color-primary-light", "value": "#b3e5fc", "description": "Light tint for badges, avatar backgrounds, and subtle highlights" },
+        { "name": "Secondary", "cssVar": "--color-secondary", "value": "#ab47bc", "description": "Accent color for gradients, decorative elements, and secondary emphasis" },
+        { "name": "Secondary Light", "cssVar": "--color-secondary-light", "value": "#ce93d8", "description": "Light tint of secondary for gradient endpoints" }
+      ]
+    },
+    {
+      "category": "Semantic",
+      "tokens": [
+        { "name": "Success", "cssVar": "--color-success", "value": "#66bb6a", "description": "Positive actions, confirmations, online status" },
+        { "name": "Warning", "cssVar": "--color-warning", "value": "#ffa726", "description": "Caution states, pending actions" },
+        { "name": "Error", "cssVar": "--color-error", "value": "#ef5350", "description": "Errors, destructive actions, required field indicators" }
+      ]
+    },
+    {
+      "category": "Background",
+      "tokens": [
+        { "name": "Background", "cssVar": "--color-bg", "value": "#ffffff", "description": "Primary page background" },
+        { "name": "Background Secondary", "cssVar": "--color-bg-secondary", "value": "#f5f5f5", "description": "Subtle differentiation — feed background, grouped sections" },
+        { "name": "Background Tertiary", "cssVar": "--color-bg-tertiary", "value": "#eeeeee", "description": "Secondary button fills, input group backgrounds" }
+      ]
+    },
+    {
+      "category": "Surface",
+      "tokens": [
+        { "name": "Surface", "cssVar": "--color-surface", "value": "#ffffff", "description": "Cards, modals, navbar backgrounds" },
+        { "name": "Surface Elevated", "cssVar": "--color-surface-elevated", "value": "#ffffff", "description": "Popovers, dropdowns — visually separated by shadow" }
+      ]
+    },
+    {
+      "category": "Text",
+      "tokens": [
+        { "name": "Text Primary", "cssVar": "--color-text", "value": "#212121", "description": "Main body text, headings" },
+        { "name": "Text Secondary", "cssVar": "--color-text-secondary", "value": "#757575", "description": "Captions, labels, supporting text" },
+        { "name": "Text Tertiary", "cssVar": "--color-text-tertiary", "value": "#9e9e9e", "description": "Placeholders, disabled text, timestamps" },
+        { "name": "Text Inverse", "cssVar": "--color-text-inverse", "value": "#ffffff", "description": "Text on dark/colored backgrounds (buttons, badges)" },
+        { "name": "Text Link", "cssVar": "--color-text-link", "value": "#4fc3f7", "description": "Inline links, interactive text" }
+      ]
+    },
+    {
+      "category": "Border",
+      "tokens": [
+        { "name": "Border", "cssVar": "--color-border", "value": "#e0e0e0", "description": "Input borders, card outlines" },
+        { "name": "Border Light", "cssVar": "--color-border-light", "value": "#f0f0f0", "description": "Subtle card borders, shadow-only separation" },
+        { "name": "Divider", "cssVar": "--color-divider", "value": "#eeeeee", "description": "Horizontal rules, section separators" }
+      ]
+    }
+  ],
+
+  "typography": {
+    "fontFamilies": [
+      { "name": "System Default", "cssVar": "--font-family", "value": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif", "description": "Native platform font stack for optimal readability" }
+    ],
+    "scale": [
+      { "name": "3XL", "cssVar": "--font-size-3xl", "value": "32px", "description": "Hero headings, large display numbers" },
+      { "name": "2XL", "cssVar": "--font-size-2xl", "value": "24px", "description": "Page titles, screen headings" },
+      { "name": "XL", "cssVar": "--font-size-xl", "value": "20px", "description": "Section headings, stat values" },
+      { "name": "LG", "cssVar": "--font-size-lg", "value": "17px", "description": "Navbar titles, large body text" },
+      { "name": "Base", "cssVar": "--font-size-base", "value": "15px", "description": "Default body text, inputs, buttons" },
+      { "name": "SM", "cssVar": "--font-size-sm", "value": "13px", "description": "Labels, captions, secondary text" },
+      { "name": "XS", "cssVar": "--font-size-xs", "value": "11px", "description": "Badges, timestamps, tab bar labels" }
+    ],
+    "weights": [
+      { "name": "Normal", "cssVar": "--font-weight-normal", "value": "400", "description": "Body text, paragraphs" },
+      { "name": "Medium", "cssVar": "--font-weight-medium", "value": "500", "description": "Labels, menu items, subtle emphasis" },
+      { "name": "Semibold", "cssVar": "--font-weight-semibold", "value": "600", "description": "Buttons, section titles, post authors" },
+      { "name": "Bold", "cssVar": "--font-weight-bold", "value": "700", "description": "Headings, stat values, strong emphasis" }
+    ],
+    "lineHeights": [
+      { "name": "Tight", "cssVar": "--line-height-tight", "value": "1.2", "description": "Headings, single-line labels" },
+      { "name": "Normal", "cssVar": "--line-height-normal", "value": "1.5", "description": "Body text, paragraphs" },
+      { "name": "Relaxed", "cssVar": "--line-height-relaxed", "value": "1.75", "description": "Long-form content, bios" }
+    ]
+  },
+
+  "spacing": [
+    { "name": "XS", "cssVar": "--space-xs", "value": "4px", "description": "Tight gaps — icon-to-label, badge padding" },
+    { "name": "SM", "cssVar": "--space-sm", "value": "8px", "description": "Compact spacing — list items, inline gaps" },
+    { "name": "MD", "cssVar": "--space-md", "value": "16px", "description": "Default spacing — card padding, section gaps" },
+    { "name": "LG", "cssVar": "--space-lg", "value": "24px", "description": "Generous spacing — screen padding, form gaps" },
+    { "name": "XL", "cssVar": "--space-xl", "value": "32px", "description": "Large spacing — section margins, hero padding" },
+    { "name": "2XL", "cssVar": "--space-2xl", "value": "48px", "description": "Extra large — page-level vertical rhythm" }
+  ],
+
+  "borderRadii": [
+    { "name": "Small", "cssVar": "--radius-sm", "value": "6px", "description": "Subtle rounding — badges, tags, small buttons" },
+    { "name": "Medium", "cssVar": "--radius-md", "value": "10px", "description": "Default rounding — buttons, inputs, cards" },
+    { "name": "Large", "cssVar": "--radius-lg", "value": "16px", "description": "Prominent rounding — modals, large cards, menus" },
+    { "name": "Full", "cssVar": "--radius-full", "value": "9999px", "description": "Pill shape — avatars, pills, rounded badges" }
+  ],
+
+  "shadows": [
+    { "name": "Small", "cssVar": "--shadow-sm", "value": "0 1px 2px rgba(0, 0, 0, 0.06)", "description": "Subtle lift — cards at rest, input borders" },
+    { "name": "Medium", "cssVar": "--shadow-md", "value": "0 4px 12px rgba(0, 0, 0, 0.08)", "description": "Moderate elevation — dropdowns, hovering cards" },
+    { "name": "Large", "cssVar": "--shadow-lg", "value": "0 8px 24px rgba(0, 0, 0, 0.12)", "description": "Strong elevation — modals, floating action buttons" }
+  ],
+
+  "components": [
+    {
+      "name": "Button",
+      "description": "Action trigger with multiple style variants and sizes. Supports full-width and icon+label layouts.",
+      "variants": [
+        { "name": "Primary", "class": "btn btn-primary", "description": "Main CTA — filled with brand color" },
+        { "name": "Secondary", "class": "btn btn-secondary", "description": "Less prominent actions — neutral fill" },
+        { "name": "Outline", "class": "btn btn-outline", "description": "Tertiary actions — bordered, transparent" },
+        { "name": "Danger", "class": "btn btn-danger", "description": "Destructive actions — error-colored fill" },
+        { "name": "Small", "class": "btn btn-primary btn-sm", "description": "Compact size variant" },
+        { "name": "Large", "class": "btn btn-primary btn-lg", "description": "Prominent size variant" }
+      ],
+      "tokens": ["--color-primary", "--color-text-inverse", "--color-bg-tertiary", "--color-error", "--radius-md", "--font-size-base", "--font-weight-semibold"],
+      "previewFile": "screens/login.html"
+    },
+    {
+      "name": "Input",
+      "description": "Text input field with label. Supports focus states and placeholder text.",
+      "variants": [
+        { "name": "Default", "class": "input", "description": "Standard text input" },
+        { "name": "With Label", "class": "input-group", "description": "Input with associated label above" }
+      ],
+      "tokens": ["--color-border", "--color-primary", "--color-text", "--color-text-tertiary", "--radius-md", "--font-size-base", "--space-md"],
+      "previewFile": "screens/login.html"
+    },
+    {
+      "name": "Card",
+      "description": "Content container with optional header, body, and footer sections.",
+      "variants": [
+        { "name": "Default", "class": "card", "description": "Basic card with subtle shadow" }
+      ],
+      "tokens": ["--color-surface", "--color-border-light", "--color-divider", "--radius-lg", "--shadow-sm", "--space-md"],
+      "previewFile": "screens/home.html"
+    },
+    {
+      "name": "Avatar",
+      "description": "Circular user representation showing initials or image. Available in 4 sizes.",
+      "variants": [
+        { "name": "Default (40px)", "class": "avatar", "description": "Standard avatar for lists and cards" },
+        { "name": "Small (32px)", "class": "avatar avatar-sm", "description": "Compact — comment threads, post headers" },
+        { "name": "Large (64px)", "class": "avatar avatar-lg", "description": "Profile headers, contact cards" },
+        { "name": "XL (88px)", "class": "avatar avatar-xl", "description": "Main profile view" }
+      ],
+      "tokens": ["--color-primary-light", "--color-primary-dark", "--radius-full", "--font-weight-bold"],
+      "previewFile": "screens/profile.html"
+    },
+    {
+      "name": "Navigation Bar",
+      "description": "Top bar with title, optional left/right actions. Fixed height 56px.",
+      "variants": [
+        { "name": "Default", "class": "navbar", "description": "Standard top navigation" }
+      ],
+      "tokens": ["--color-surface", "--color-divider", "--color-text", "--font-size-lg", "--font-weight-semibold", "--space-md"],
+      "previewFile": "screens/home.html"
+    },
+    {
+      "name": "Tab Bar",
+      "description": "Bottom navigation with icon+label items. Fixed to viewport bottom with safe area padding.",
+      "variants": [
+        { "name": "Default", "class": "tabbar", "description": "Standard bottom tab bar" }
+      ],
+      "tokens": ["--color-surface", "--color-divider", "--color-text-tertiary", "--color-primary", "--font-size-xs", "--space-sm"],
+      "previewFile": "screens/home.html"
+    },
+    {
+      "name": "Badge",
+      "description": "Inline label for status, categories, or counts.",
+      "variants": [
+        { "name": "Primary", "class": "badge badge-primary", "description": "Brand-colored badge" },
+        { "name": "Success", "class": "badge badge-success", "description": "Positive status badge" }
+      ],
+      "tokens": ["--color-primary-light", "--color-primary-dark", "--color-success", "--radius-full", "--font-size-xs", "--font-weight-semibold"],
+      "previewFile": "screens/profile.html"
+    }
+  ]
+}

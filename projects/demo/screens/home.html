@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    .home-screen {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--color-bg-secondary);
+      padding-bottom: 72px;
+    }
+    .stories-bar {
+      display: flex;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      overflow-x: auto;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .story {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .story-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-ring .avatar {
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--color-surface);
+    }
+    .story-name {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      max-width: 52px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .post-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .post-author {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text);
+    }
+    .post-time {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+    .post-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .post-image-placeholder {
+      font-size: var(--font-size-3xl);
+      opacity: 0.5;
+    }
+    .post-content {
+      padding: var(--space-sm) var(--space-md);
+    }
+    .post-text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text);
+      line-height: var(--line-height-normal);
+    }
+    .post-actions {
+      display: flex;
+      gap: var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      border-top: 1px solid var(--color-divider);
+    }
+    .post-action {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+    .post-action svg {
+      width: 20px;
+      height: 20px;
+    }
+    .post-action.liked { color: var(--color-error); }
+  </style>
+</head>
+<body>
+  <div class="home-screen">
+    <!-- Top Nav -->
+    <nav class="navbar">
+      <svg class="navbar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="navbar-title">Feed</span>
+      <svg class="navbar-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </nav>
+
+    <!-- Stories -->
+    <div class="stories-bar">
+      <div class="story">
+        <div class="story-ring"><div class="avatar" style="background:var(--color-primary-light)">AJ</div></div>
+        <span class="story-name">Alex</span>
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="avatar" style="background:#ffe0b2">SR</div></div>
+        <span class="story-name">Sarah</span>
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="avatar" style="background:#c8e6c9">MK</div></div>
+        <span class="story-name">Mike</span>
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="avatar" style="background:#e1bee7">LW</div></div>
+        <span class="story-name">Lisa</span>
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="avatar" style="background:#ffccbc">TP</div></div>
+        <span class="story-name">Tom</span>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <div class="feed">
+      <!-- Post 1 -->
+      <article class="post-card">
+        <div class="post-header">
+          <div class="avatar avatar-sm" style="background:var(--color-primary-light)">AJ</div>
+          <div>
+            <div class="post-author">Alex Johnson</div>
+            <div class="post-time">2 hours ago</div>
+          </div>
+        </div>
+        <div class="post-image">
+          <span class="post-image-placeholder">🏔️</span>
+        </div>
+        <div class="post-content">
+          <p class="post-text">Just reached the summit! The view is absolutely breathtaking up here. Totally worth the 6-hour hike. 🥾⛰️</p>
+        </div>
+        <div class="post-actions">
+          <span class="post-action liked">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            247
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            42
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            Share
+          </span>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post-card">
+        <div class="post-header">
+          <div class="avatar avatar-sm" style="background:#ffe0b2; color:#e65100">SR</div>
+          <div>
+            <div class="post-author">Sarah Reed</div>
+            <div class="post-time">5 hours ago</div>
+          </div>
+        </div>
+        <div class="post-content">
+          <p class="post-text">Finally shipped the new design system at work! Months of work but it's so satisfying to see everything come together. The team did an amazing job. 🎨✨</p>
+        </div>
+        <div class="post-actions">
+          <span class="post-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            183
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            28
+          </span>
+          <span class="post-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            Share
+          </span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Tab Bar -->
+    <nav class="tabbar">
+      <a href="#" class="tabbar-item active">
+        <svg class="tabbar-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#" class="tabbar-item">
+        <svg class="tabbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explore</span>
+      </a>
+      <a href="#" class="tabbar-item">
+        <svg class="tabbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Create</span>
+      </a>
+      <a href="#" class="tabbar-item">
+        <svg class="tabbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

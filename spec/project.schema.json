@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unfigma.dev/schemas/project.json",
+  "title": "Unfigma Project Manifest",
+  "description": "Defines a project that Unfigma can load: a name, a design system reference, an optional shared CSS file, and a list of screen HTML files.",
+  "type": "object",
+  "required": ["name", "designSystem", "screens"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable project name shown in the Unfigma header."
+    },
+    "designSystem": {
+      "type": "string",
+      "description": "Relative path to the designsystem.json file.",
+      "examples": ["designsystem.json"]
+    },
+    "components": {
+      "type": "string",
+      "description": "Relative path to a shared CSS file that defines reusable component classes (buttons, inputs, cards, etc.). Screens should <link> this file.",
+      "examples": ["components.css"]
+    },
+    "screens": {
+      "type": "array",
+      "description": "Ordered list of screens to display in the navigator sidebar.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name shown in the navigator."
+          },
+          "file": {
+            "type": "string",
+            "description": "Relative path to the screen HTML file.",
+            "examples": ["screens/login.html"]
+          }
+        }
+      }
+    }
+  }
+}

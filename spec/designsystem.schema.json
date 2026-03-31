@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unfigma.dev/schemas/designsystem.json",
+  "title": "Unfigma Design System",
+  "description": "Single source of truth for all design tokens. Unfigma generates a CSS :root {} block from this file at runtime and injects it into every screen iframe. Screens never need to import a tokens.css manually.",
+  "type": "object",
+  "required": ["version", "colors", "typography", "spacing", "borderRadii", "shadows"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version. Currently \"1.0\".",
+      "const": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable design system name."
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the design system's style direction."
+    },
+
+    "colors": {
+      "type": "array",
+      "description": "Color tokens grouped by category (e.g. Brand, Semantic, Background, Text).",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/colorCategory" }
+    },
+
+    "typography": {
+      "type": "object",
+      "description": "Typography tokens split into four sub-groups.",
+      "required": ["fontFamilies", "scale", "weights", "lineHeights"],
+      "additionalProperties": false,
+      "properties": {
+        "fontFamilies": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "scale": {
+          "type": "array",
+          "description": "Font sizes from largest to smallest.",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "lineHeights": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/token" }
+        }
+      }
+    },
+
+    "spacing": {
+      "type": "array",
+      "description": "Spacing scale from smallest to largest.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/token" }
+    },
+
+    "borderRadii": {
+      "type": "array",
+      "description": "Border radius tokens from subtle to pill.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/token" }
+    },
+
+    "shadows": {
+      "type": "array",
+      "description": "Box-shadow tokens ordered by elevation.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/token" }
+    },
+
+    "components": {
+      "type": "array",
+      "description": "Component documentation. Not used for token injection — purely for the Design System catalog UI.",
+      "items": { "$ref": "#/$defs/component" }
+    }
+  },
+
+  "$defs": {
+    "token": {
+      "type": "object",
+      "description": "A single design token.",
+      "required": ["name", "cssVar", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable display name (e.g. \"Primary\", \"XL\", \"Bold\")."
+        },
+        "cssVar": {
+          "type": "string",
+          "description": "CSS custom property name including the -- prefix (e.g. \"--color-primary\").",
+          "pattern": "^--[a-z][a-z0-9-]*$"
+        },
+        "value": {
+          "type": "string",
+          "description": "Raw CSS value (e.g. \"#4fc3f7\", \"16px\", \"600\")."
+        },
+        "description": {
+          "type": "string",
+          "description": "Usage guidance for this token."
+        }
+      }
+    },
+
+    "colorCategory": {
+      "type": "object",
+      "description": "A group of related color tokens.",
+      "required": ["category", "tokens"],
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "description": "Category label (e.g. \"Brand\", \"Semantic\", \"Background\", \"Surface\", \"Text\", \"Border\")."
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/token" }
+        }
+      }
+    },
+
+    "component": {
+      "type": "object",
+      "description": "A reusable UI component documented in the design system.",
+      "required": ["name", "variants", "tokens"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Component name (e.g. \"Button\", \"Card\")."
+        },
+        "description": {
+          "type": "string",
+          "description": "What the component does and when to use it."
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "class"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Variant label (e.g. \"Primary\", \"Small\")."
+              },
+              "class": {
+                "type": "string",
+                "description": "CSS class(es) that activate this variant (e.g. \"btn btn-primary\")."
+              },
+              "description": {
+                "type": "string",
+                "description": "When to use this variant."
+              }
+            }
+          }
+        },
+        "tokens": {
+          "type": "array",
+          "description": "List of CSS variable names this component uses.",
+          "items": {
+            "type": "string",
+            "pattern": "^--[a-z][a-z0-9-]*$"
+          }
+        },
+        "previewFile": {
+          "type": "string",
+          "description": "Path to a screen that showcases this component."
+        }
+      }
+    }
+  }
+}

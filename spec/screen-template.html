@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    Link your shared component CSS here.
+    Do NOT link a tokens.css file — Unfigma injects all token
+    CSS variables at runtime via a <style id="uf-injected-tokens"> tag.
+  -->
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Screen-specific styles go here. Use var(--token-name) for all values. */
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+    .screen {
+      min-height: 100vh;
+      padding: var(--space-lg);
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <h1 style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold);">
+      Screen Title
+    </h1>
+    <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+      Subtitle or description text.
+    </p>
+    <button class="btn btn-primary btn-full" style="margin-top: var(--space-lg);">
+      Action
+    </button>
+  </div>
+</body>
+</html>
