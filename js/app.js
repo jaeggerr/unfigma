@@ -294,17 +294,145 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// --- Initialize ---
-async function init() {
+// --- Project Picker ---
+const pickerEl = $('#uf-project-picker');
+const pickerGrid = $('#uf-picker-grid');
+const mainEl = $('main.uf-main');
+const topbar = $('header.uf-topbar');
+const logoEl = $('.uf-logo');
+
+function showPicker() {
+  pickerEl.hidden = false;
+  mainEl.hidden = true;
+  topbar.hidden = true;
+}
+
+function hidePicker() {
+  pickerEl.hidden = true;
+  mainEl.hidden = false;
+  topbar.hidden = false;
+}
+
+// Click on Unfigma logo → return to project picker
+logoEl.style.cursor = 'pointer';
+logoEl.addEventListener('click', () => {
+  showPicker();
+  renderPicker();
+});
+
+/**
+ * Discover projects by fetching the `projects/` directory listing
+ * from the HTTP server and parsing subdirectory names from the HTML.
+ * Then try to load `project.json` from each discovered subdirectory.
+ */
+async function discoverProjects() {
+  const res = await fetch('projects/');
+  const html = await res.text();
+
+  // Parse directory listing: look for links to subdirectories (trailing slash)
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+  const links = [...doc.querySelectorAll('a')];
+
+  const dirs = links
+    .map(a => a.getAttribute('href'))
+    .filter(href => href && href.endsWith('/') && href !== '../' && href !== './')
+    .map(href => href.replace(/\/$/, '')); // strip trailing slash
+
+  // Try to load project.json from each directory
+  const projects = [];
+  await Promise.all(dirs.map(async (dir) => {
+    try {
+      const manifestRes = await fetch(`projects/${dir}/project.json`);
+      if (!manifestRes.ok) return;
+      const manifest = await manifestRes.json();
+      projects.push({ id: dir, manifest, basePath: `projects/${dir}/` });
+    } catch (_) { /* not a valid project, skip */ }
+  }));
+
+  // Sort alphabetically by name for stable ordering
+  projects.sort((a, b) => (a.manifest.name || a.id).localeCompare(b.manifest.name || b.id));
+  return projects;
+}
+
+async function renderPicker() {
+  pickerGrid.innerHTML = '';
+  try {
+    const projects = await discoverProjects();
+
+    if (projects.length === 0) {
+      pickerGrid.innerHTML = '<p style="color: var(--uf-text-muted)">No projects found in <code>projects/</code></p>';
+      return;
+    }
+
+    for (const { id, manifest, basePath } of projects) {
+      const card = document.createElement('div');
+      card.className = 'uf-picker-card';
+      card.addEventListener('click', () => openProject(id));
+
+      // Thumbnail: render first screen in a scaled iframe
+      const thumb = document.createElement('div');
+      thumb.className = 'uf-picker-card-thumb';
+
+      if (manifest.screens && manifest.screens.length > 0) {
+        const iframe = document.createElement('iframe');
+        const iframeW = 390;
+        const iframeH = 844;
+        const thumbW = 240;
+        const scale = thumbW / iframeW;
+        iframe.width = iframeW;
+        iframe.height = iframeH;
+        iframe.style.transform = `scale(${scale})`;
+        iframe.setAttribute('tabindex', '-1');
+        iframe.setAttribute('loading', 'lazy');
+        iframe.src = basePath + manifest.screens[0].file;
+
+        // Inject token CSS once loaded
+        if (manifest.designSystem) {
+          const dsPath = basePath + manifest.designSystem;
+          iframe.addEventListener('load', async () => {
+            try {
+              const dsRes = await fetch(dsPath);
+              const dsManifest = await dsRes.json();
+              const tm = new TokenMap();
+              tm.loadFromManifest(dsManifest);
+              const style = iframe.contentDocument.createElement('style');
+              style.id = 'uf-injected-tokens';
+              style.textContent = tm.getCSS();
+              iframe.contentDocument.head.appendChild(style);
+            } catch (_) { /* ignore token errors */ }
+          });
+        }
+
+        thumb.appendChild(iframe);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'uf-picker-card-info';
+      info.innerHTML = `
+        <div class="uf-picker-card-name">${manifest.name || id}</div>
+        <div class="uf-picker-card-meta">${manifest.screens ? manifest.screens.length : 0} screens</div>
+      `;
+
+      card.appendChild(thumb);
+      card.appendChild(info);
+      pickerGrid.appendChild(card);
+    }
+  } catch (err) {
+    console.warn('Failed to discover projects:', err.message);
+    pickerGrid.innerHTML = '<p style="color: var(--uf-text-muted)">Could not scan projects folder</p>';
+  }
+}
+
+// --- Load a project by ID ---
+async function openProject(projectId) {
+  hidePicker();
   shell.init();
   updateDimensions();
   updatePlatform();
 
-  const params = new URLSearchParams(window.location.search);
-  const projectName = params.get('project') || 'demo';
-
   try {
-    const manifest = await navigator_.loadProject(`projects/${projectName}/project.json`);
+    const manifest = await navigator_.loadProject(`projects/${projectId}/project.json`);
     projectNameEl.textContent = manifest.name || '';
 
     // Inject safe-area CSS for current device into thumbnails
@@ -332,8 +460,23 @@ async function init() {
       }
     }
   } catch (err) {
-    console.warn(`No project manifest found at projects/${projectName}/project.json:`, err.message);
+    console.warn(`No project manifest found at projects/${projectId}/project.json:`, err.message);
     projectNameEl.textContent = 'No project loaded';
+  }
+}
+
+// --- Initialize ---
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const projectParam = params.get('project');
+
+  if (projectParam) {
+    // Direct load via URL param
+    openProject(projectParam);
+  } else {
+    // Show project picker
+    showPicker();
+    renderPicker();
   }
 }
 

@@ -126,6 +126,7 @@ html, body {
 }
 
 /* --- Top Bar --- */
+.uf-topbar[hidden] { display: none; }
 .uf-topbar {
   display: flex;
   align-items: center;
@@ -276,6 +277,7 @@ html, body {
 }
 
 /* --- Main Layout --- */
+.uf-main[hidden] { display: none; }
 .uf-main {
   display: flex;
   height: calc(100vh - var(--uf-topbar-h));
@@ -1304,4 +1306,88 @@ html, body {
   font-family: var(--uf-font-mono);
   font-size: var(--uf-font-size-xs);
   color: #a5d6a7;
+}
+
+/* ============================================================
+   Project Picker
+   ============================================================ */
+.uf-project-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--uf-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.uf-project-picker[hidden] { display: none; }
+
+.uf-picker-header {
+  text-align: center;
+}
+.uf-picker-logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--uf-text-heading);
+  letter-spacing: -0.5px;
+}
+.uf-picker-subtitle {
+  margin-top: 8px;
+  color: var(--uf-text-muted);
+  font-size: 14px;
+}
+
+.uf-picker-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 800px;
+  padding: 0 24px;
+}
+
+.uf-picker-card {
+  width: 240px;
+  background: var(--uf-bg-elevated);
+  border: 1px solid var(--uf-border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--uf-transition), box-shadow var(--uf-transition);
+}
+.uf-picker-card:hover {
+  border-color: var(--uf-accent);
+  box-shadow: 0 0 0 1px var(--uf-accent);
+}
+
+.uf-picker-card-thumb {
+  width: 100%;
+  height: 160px;
+  background: var(--uf-bg-surface);
+  position: relative;
+  overflow: hidden;
+}
+.uf-picker-card-thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+.uf-picker-card-info {
+  padding: 14px 16px;
+}
+.uf-picker-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--uf-text-heading);
+}
+.uf-picker-card-meta {
+  font-size: var(--uf-font-size-sm);
+  color: var(--uf-text-muted);
+  margin-top: 4px;
 }
