@@ -21,6 +21,18 @@ const state = {
   viewMode: 'device', // 'device' | 'designsystem'
 };
 
+let currentProjectId = null;
+
+// --- URL Hash Persistence ---
+function getHashParams() {
+  const hash = location.hash.slice(1);
+  return Object.fromEntries(new URLSearchParams(hash));
+}
+
+function setHashParams(params) {
+  history.replaceState(null, '', '#' + new URLSearchParams(params).toString());
+}
+
 // --- DOM References ---
 const $ = (sel) => document.querySelector(sel);
 const projectNameEl = $('#uf-project-name');
@@ -121,6 +133,9 @@ const navigator_ = new ScreenNavigator(screenList, {
     state.currentScreen = screen;
     const url = navigator_.getScreenUrl(screen);
     shell.loadScreen(url);
+    if (currentProjectId) {
+      setHashParams({ project: currentProjectId, screen: index });
+    }
   },
   onDesignSystemSelect: () => {
     switchToCatalogView();
@@ -305,6 +320,8 @@ function showPicker() {
   pickerEl.hidden = false;
   mainEl.hidden = true;
   topbar.hidden = true;
+  currentProjectId = null;
+  history.replaceState(null, '', location.pathname + location.search);
 }
 
 function hidePicker() {
@@ -425,8 +442,9 @@ async function renderPicker() {
 }
 
 // --- Load a project by ID ---
-async function openProject(projectId) {
+async function openProject(projectId, initialScreen) {
   hidePicker();
+  currentProjectId = projectId;
   shell.init();
   updateDimensions();
   updatePlatform();
@@ -434,6 +452,14 @@ async function openProject(projectId) {
   try {
     const manifest = await navigator_.loadProject(`projects/${projectId}/project.json`);
     projectNameEl.textContent = manifest.name || '';
+
+    // Restore screen from parameter or default to 0
+    if (initialScreen != null && initialScreen > 0 && initialScreen < (manifest.screens?.length || 0)) {
+      navigator_.select(initialScreen);
+    }
+
+    // Update hash to reflect current state
+    setHashParams({ project: projectId, screen: navigator_.activeIndex });
 
     // Inject safe-area CSS for current device into thumbnails
     navigator_.setSafeAreaCSS(shell.getSafeAreaCSS());
@@ -467,14 +493,21 @@ async function openProject(projectId) {
 
 // --- Initialize ---
 async function init() {
+  // Check URL hash first (persisted navigation state)
+  const hashParams = getHashParams();
+  if (hashParams.project) {
+    const screenIndex = hashParams.screen != null ? parseInt(hashParams.screen, 10) : undefined;
+    openProject(hashParams.project, screenIndex);
+    return;
+  }
+
+  // Fallback: check query param
   const params = new URLSearchParams(window.location.search);
   const projectParam = params.get('project');
 
   if (projectParam) {
-    // Direct load via URL param
     openProject(projectParam);
   } else {
-    // Show project picker
     showPicker();
     renderPicker();
   }
