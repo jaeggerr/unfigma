@@ -199,10 +199,6 @@ export class Inspector {
     this.selectHighlight.style.display = 'none';
     this.overlayContainer.appendChild(this.selectHighlight);
 
-    this.hoverTooltip = document.createElement('div');
-    this.hoverTooltip.className = 'uf-hover-tooltip';
-    this.hoverTooltip.style.display = 'none';
-    this.overlayContainer.appendChild(this.hoverTooltip);
   }
 
   _attachIframeListeners(doc) {
@@ -244,27 +240,11 @@ export class Inspector {
     h.style.width = `${rect.width}px`;
     h.style.height = `${rect.height}px`;
 
-    // Tooltip
-    const tag = el.tagName.toLowerCase();
-    const cls = el.className && typeof el.className === 'string'
-      ? '.' + el.className.trim().split(/\s+/).join('.')
-      : '';
-    const dims = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
-    this.hoverTooltip.textContent = `${tag}${cls}  ${dims}`;
-    this.hoverTooltip.style.display = 'block';
-
-    // Position tooltip above the element, or below if near top
-    let tooltipTop = rect.top - 28;
-    if (tooltipTop < 4) tooltipTop = rect.bottom + 4;
-    let tooltipLeft = rect.left;
-    this.hoverTooltip.style.left = `${Math.max(2, tooltipLeft)}px`;
-    this.hoverTooltip.style.top = `${tooltipTop}px`;
   }
 
   _hideHover() {
     this.hoveredEl = null;
     if (this.hoverHighlight) this.hoverHighlight.style.display = 'none';
-    if (this.hoverTooltip) this.hoverTooltip.style.display = 'none';
   }
 
   _selectElement(el) {
