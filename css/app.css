@@ -517,6 +517,56 @@ html, body {
   color: var(--uf-text-muted);
 }
 
+/* --- Screen Info (inspector empty state) --- */
+.uf-inspector-screen-info[hidden] { display: none; }
+.uf-inspector-screen-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--uf-border);
+  margin-bottom: 16px;
+  width: 100%;
+}
+.uf-inspector-screen-info-name {
+  font-size: var(--uf-font-size-base);
+  font-weight: 600;
+  color: var(--uf-text);
+  margin: 0;
+}
+.uf-inspector-screen-info-file {
+  font-size: var(--uf-font-size-xs);
+  font-family: var(--uf-font-mono);
+  color: var(--uf-text-muted);
+  word-break: break-all;
+  text-align: center;
+}
+.uf-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--uf-bg-surface);
+  border: 1px solid var(--uf-border);
+  border-radius: 4px;
+  color: var(--uf-text);
+  font-family: var(--uf-font);
+  font-size: var(--uf-font-size-sm);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.uf-export-btn:hover {
+  background: var(--uf-border);
+}
+.uf-inspector-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--uf-text-muted);
+}
+
 .uf-inspector-content[hidden] {
   display: none;
 }

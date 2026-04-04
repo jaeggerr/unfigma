@@ -95,6 +95,81 @@ export class Inspector {
   }
 
   /**
+   * Set the current screen info displayed in the inspector empty state.
+   * @param {Object} screen - Screen object with name and file properties
+   */
+  setScreen(screen) {
+    this._screenName = screen?.name || '';
+    this._screenFile = screen?.file || '';
+    const infoEl = document.getElementById('uf-inspector-screen-info');
+    const nameEl = document.getElementById('uf-inspector-screen-info-name');
+    const fileEl = document.getElementById('uf-inspector-screen-info-file');
+    if (infoEl && nameEl && fileEl) {
+      nameEl.textContent = this._screenName;
+      fileEl.textContent = this._screenFile;
+      infoEl.hidden = false;
+    }
+  }
+
+  /**
+   * Load modern-screenshot inside the iframe via dynamic import (ES module).
+   */
+  _loadModernScreenshot(doc) {
+    const win = doc.defaultView;
+    if (win._modernScreenshot) return Promise.resolve(win._modernScreenshot);
+    return win.Function('return import("https://unpkg.com/modern-screenshot")')()
+      .then(mod => {
+        win._modernScreenshot = mod;
+        return mod;
+      });
+  }
+
+  /**
+   * Export the current iframe content as a PNG using modern-screenshot.
+   */
+  async _exportPNG() {
+    if (!this.iframe) {
+      this.showToast('No screen loaded');
+      return;
+    }
+
+    let doc;
+    try {
+      doc = this.iframe.contentDocument;
+    } catch (e) {
+      this.showToast('Cannot access screen');
+      return;
+    }
+    if (!doc || !doc.body) {
+      this.showToast('No screen loaded');
+      return;
+    }
+
+    this.showToast('Exporting...');
+
+    try {
+      const lib = await this._loadModernScreenshot(doc);
+      const dataUrl = await lib.domToPng(doc.documentElement, {
+        scale: 2,
+        width: this.iframe.clientWidth,
+        height: Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight),
+      });
+
+      // Trigger download
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `${(this._screenName || 'screen').replace(/\s+/g, '-').toLowerCase()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      this.showToast('PNG exported!');
+    } catch (e) {
+      console.warn('PNG export failed:', e);
+      this.showToast('Export failed: ' + e.message);
+    }
+  }
+
+  /**
    * Toggle spacing overlay mode.
    * @param {boolean} enabled
    */
@@ -871,6 +946,12 @@ export class Inspector {
    * Set up delegated click handler for copy buttons.
    */
   initCopyHandlers() {
+    // Export PNG button
+    const exportBtn = document.getElementById('uf-export-png');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => this._exportPNG());
+    }
+
     this.contentEl.addEventListener('click', (e) => {
       // Token link → navigate to DS catalog
       const tokenLink = e.target.closest('.uf-token-link');

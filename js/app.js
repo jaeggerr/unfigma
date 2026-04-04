@@ -131,6 +131,7 @@ const navigator_ = new ScreenNavigator(screenList, {
   onScreenSelect: (screen, index) => {
     if (state.viewMode === 'designsystem') switchToDeviceView();
     state.currentScreen = screen;
+    inspector.setScreen(screen);
     const url = navigator_.getScreenUrl(screen);
     shell.loadScreen(url);
     if (currentProjectId) {
