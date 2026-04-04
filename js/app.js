@@ -62,6 +62,7 @@ document.body.appendChild(tooltipEl);
 let tooltipTimer = null;
 
 document.addEventListener('pointerenter', (e) => {
+  if (!e.target.closest) return;
   const btn = e.target.closest('[data-tooltip]');
   if (!btn) return;
 
@@ -80,6 +81,7 @@ document.addEventListener('pointerenter', (e) => {
 }, true);
 
 document.addEventListener('pointerleave', (e) => {
+  if (!e.target.closest) return;
   const btn = e.target.closest('[data-tooltip]');
   if (!btn) return;
   clearTimeout(tooltipTimer);
