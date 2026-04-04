@@ -90,6 +90,17 @@ export class DeviceShell {
       saStyle.textContent = this.getSafeAreaCSS();
       doc.head.insertBefore(saStyle, doc.head.firstChild);
 
+      // Hide scrollbars for mobile device previews
+      if (!doc.getElementById('uf-injected-hide-scrollbar')) {
+        const sbStyle = doc.createElement('style');
+        sbStyle.id = 'uf-injected-hide-scrollbar';
+        sbStyle.textContent = `
+          html { scrollbar-width: none; }
+          ::-webkit-scrollbar { display: none; }
+        `;
+        doc.head.insertBefore(sbStyle, doc.head.firstChild);
+      }
+
       // Inject token CSS
       if (this.tokenCSS) {
         const existing = doc.getElementById('uf-injected-tokens');
