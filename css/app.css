@@ -1356,8 +1356,9 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 40px;
+  overflow-y: auto;
+  padding: 60px 0;
 }
 .uf-project-picker[hidden] { display: none; }
 
@@ -1381,7 +1382,7 @@ html, body {
   gap: 24px;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 800px;
+  max-width: 1200px;
   padding: 0 24px;
 }
 
