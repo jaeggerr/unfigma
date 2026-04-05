@@ -33,7 +33,8 @@ unfigma/
     designsystem.js       ← design system catalog panel (colors, typography, spacing…)
     tokenmap.js           ← JSON-first token lookup + CSS generation
     platform.js           ← platform formatters: Web (CSS) and iOS (SwiftUI)
-  demo/                   ← demo project: designsystem.json, components.css, 3 screens
+  projects/               ← all user projects live here (auto-discovered)
+    demo/                 ← demo project (the only one committed to the repo)
 ```
 
 ## Key Design Decisions
@@ -69,7 +70,16 @@ At startup, `TokenMap.loadFromManifest(manifest)` parses this, normalizes values
 
 ## Project Loading
 
-Projects are defined by a `project.json` manifest:
+### Project directory conventions
+
+- All projects **must** live as direct subdirectories of `projects/` (e.g. `projects/my-app/`).
+- **No nesting**: `projects/foo/bar/` will not be discovered — only `projects/foo/` is scanned.
+- Use kebab-case for folder names. Group related variants with a shared prefix (e.g. `seqtrak-neon-grid`, `seqtrak-minimal-studio`).
+- `app.js → discoverProjects()` fetches an HTTP directory listing of `projects/`, finds subdirectories, and loads each `project.json` it finds.
+- Projects are sorted alphabetically by name in the picker.
+
+### Project manifest (`project.json`)
+
 ```json
 {
   "name": "Project Name",
@@ -80,7 +90,8 @@ Projects are defined by a `project.json` manifest:
 }
 ```
 
-Note: there is no `"tokens"` field — token CSS is generated from `designsystem.json` at runtime.
+- All paths inside the manifest are **relative to the project folder**.
+- There is no `"tokens"` field — token CSS is generated from `designsystem.json` at runtime.
 
 ## Device Presets
 
@@ -102,6 +113,11 @@ Note: there is no `"tokens"` field — token CSS is generated from `designsystem
 ## Documentation
 
 After any change that affects user-facing behavior (features, keyboard shortcuts, project setup, etc.), check if `README.md` needs to be updated. Keep it in sync.
+
+## Git & Privacy
+
+- The `projects/` folder may contain personal projects locally, but **only `demo/` is committed** to the repo. All other project folders are gitignored.
+- When editing this file or any documentation, **never list project names other than `demo/`** in examples, architecture diagrams, or directory trees.
 
 ## What NOT to Build
 
