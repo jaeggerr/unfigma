@@ -118,7 +118,7 @@
         { "name": "Large", "class": "btn btn-primary btn-lg", "description": "Prominent size variant" }
       ],
       "tokens": ["--color-primary", "--color-text-inverse", "--color-bg-tertiary", "--color-error", "--radius-md", "--font-size-base", "--font-weight-semibold"],
-      "previewFile": "screens/login.html"
+      "preview": "components/button.html"
     },
     {
       "name": "Input",
@@ -128,7 +128,7 @@
         { "name": "With Label", "class": "input-group", "description": "Input with associated label above" }
       ],
       "tokens": ["--color-border", "--color-primary", "--color-text", "--color-text-tertiary", "--radius-md", "--font-size-base", "--space-md"],
-      "previewFile": "screens/login.html"
+      "preview": "components/input.html"
     },
     {
       "name": "Card",
@@ -137,7 +137,7 @@
         { "name": "Default", "class": "card", "description": "Basic card with subtle shadow" }
       ],
       "tokens": ["--color-surface", "--color-border-light", "--color-divider", "--radius-lg", "--shadow-sm", "--space-md"],
-      "previewFile": "screens/home.html"
+      "preview": "components/card.html"
     },
     {
       "name": "Avatar",
@@ -149,7 +149,7 @@
         { "name": "XL (88px)", "class": "avatar avatar-xl", "description": "Main profile view" }
       ],
       "tokens": ["--color-primary-light", "--color-primary-dark", "--radius-full", "--font-weight-bold"],
-      "previewFile": "screens/profile.html"
+      "preview": "components/avatar.html"
     },
     {
       "name": "Navigation Bar",
@@ -158,7 +158,7 @@
         { "name": "Default", "class": "navbar", "description": "Standard top navigation" }
       ],
       "tokens": ["--color-surface", "--color-divider", "--color-text", "--font-size-lg", "--font-weight-semibold", "--space-md"],
-      "previewFile": "screens/home.html"
+      "preview": "components/navbar.html"
     },
     {
       "name": "Tab Bar",
@@ -167,7 +167,7 @@
         { "name": "Default", "class": "tabbar", "description": "Standard bottom tab bar" }
       ],
       "tokens": ["--color-surface", "--color-divider", "--color-text-tertiary", "--color-primary", "--font-size-xs", "--space-sm"],
-      "previewFile": "screens/home.html"
+      "preview": "components/tabbar.html"
     },
     {
       "name": "Badge",
@@ -177,7 +177,7 @@
         { "name": "Success", "class": "badge badge-success", "description": "Positive status badge" }
       ],
       "tokens": ["--color-primary-light", "--color-primary-dark", "--color-success", "--radius-full", "--font-size-xs", "--font-weight-semibold"],
-      "previewFile": "screens/profile.html"
+      "preview": "components/badge.html"
     }
   ]
 }

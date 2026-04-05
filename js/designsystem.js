@@ -443,6 +443,44 @@ export class DesignSystemCatalog {
       const card = document.createElement('div');
       card.className = 'uf-ds-component-card';
 
+      // --- Preview iframe ---
+      if (comp.preview) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'uf-ds-component-preview';
+
+        const iframe = document.createElement('iframe');
+        iframe.src = this.basePath + comp.preview;
+        iframe.addEventListener('load', () => {
+          try {
+            const doc = iframe.contentDocument;
+            if (!doc) return;
+
+            // Inject token CSS (same pattern as shell._injectTokenCSS)
+            if (this.tokenMap) {
+              const existing = doc.getElementById('uf-injected-tokens');
+              if (existing) existing.remove();
+              const style = doc.createElement('style');
+              style.id = 'uf-injected-tokens';
+              style.textContent = this.tokenMap.getCSS();
+              doc.head.insertBefore(style, doc.head.firstChild);
+            }
+
+            // Auto-resize iframe to fit content
+            const resize = () => {
+              const h = doc.body.scrollHeight;
+              if (h > 0) iframe.style.height = h + 'px';
+            };
+            resize();
+            // Re-measure after fonts/images load
+            setTimeout(resize, 100);
+          } catch (e) { /* cross-origin — skip */ }
+        });
+
+        wrapper.appendChild(iframe);
+        card.appendChild(wrapper);
+      }
+
+      // --- Metadata ---
       const tokensHtml = (comp.tokens || []).map(t =>
         `<code class="uf-ds-component-token" data-token="${t}">${t}</code>`
       ).join(' ');
@@ -455,7 +493,9 @@ export class DesignSystemCatalog {
         </div>`
       ).join('');
 
-      card.innerHTML = `
+      const meta = document.createElement('div');
+      meta.className = 'uf-ds-component-meta';
+      meta.innerHTML = `
         <div class="uf-ds-component-header">
           <h3>${comp.name}</h3>
           ${comp.description ? `<p>${comp.description}</p>` : ''}
@@ -469,6 +509,7 @@ export class DesignSystemCatalog {
           <div class="uf-ds-component-token-list">${tokensHtml}</div>
         </div>
       `;
+      card.appendChild(meta);
 
       section.appendChild(card);
     }
