@@ -68,6 +68,27 @@ unfigma/
 
 At startup, `TokenMap.loadFromManifest(manifest)` parses this, normalizes values (hex→rgb), and builds the lookup maps. `TokenMap.getCSS()` returns the generated `:root { }` string which is injected into every iframe.
 
+## Component Previews
+
+Components declared in `designsystem.json` can have a `preview` field pointing to a standalone HTML file that renders all variants of that component. These files live in a `components/` folder within the project.
+
+```json
+{
+  "components": [
+    {
+      "name": "Button",
+      "preview": "components/button.html",
+      "variants": [
+        { "name": "Primary", "class": "btn btn-primary", "description": "Main CTA" }
+      ],
+      "tokens": ["--color-primary", "--radius-md"]
+    }
+  ]
+}
+```
+
+Each preview HTML file links the project's `components.css` and renders the component variants. Token CSS is injected at runtime (same as screen iframes). The preview appears as an inline iframe above the component metadata in the Design System catalog.
+
 ## Project Loading
 
 ### Project directory conventions

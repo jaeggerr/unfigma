@@ -56,6 +56,31 @@ Create a folder in `projects/` with a `project.json` manifest:
 
 Your project folder can be its own git repo — Unfigma ignores everything in `projects/` except the demo.
 
+### Component previews
+
+To show live previews in the Design System catalog, add a `components/` folder with one HTML file per component. Each file renders all variants and links your `components.css`:
+
+```html
+<!-- components/button.html -->
+<link rel="stylesheet" href="../components.css">
+<button class="btn btn-primary">Primary</button>
+<button class="btn btn-secondary">Secondary</button>
+```
+
+Then reference it in `designsystem.json`:
+
+```json
+{
+  "components": [
+    {
+      "name": "Button",
+      "preview": "components/button.html",
+      "variants": [...]
+    }
+  ]
+}
+```
+
 ## Keyboard shortcuts
 
 | Key | Action |
